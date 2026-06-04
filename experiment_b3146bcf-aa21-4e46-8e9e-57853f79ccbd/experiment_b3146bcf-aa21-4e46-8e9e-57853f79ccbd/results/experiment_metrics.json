@@ -1,0 +1,184 @@
+{
+  "main": {
+    "experiment_type": "main",
+    "patch_encoders": [
+      "uni_v2"
+    ],
+    "removed_patch_encoder": null,
+    "patch_fusion": null,
+    "mil_methods": [
+      "MEAN_MIL"
+    ],
+    "removed_mil": null,
+    "mil_fusion": null,
+    "removed_modality": null,
+    "gene_encoder": "mlp",
+    "multimodal_fusion": "gated",
+    "best_epoch": 2,
+    "eval_c_index": 0.6444444444444445,
+    "eval_mean_auc": null,
+    "eval_mean_brier_score": 0.10165264250877067,
+    "eval_integrated_brier_score": 0.10448475561730916,
+    "evaluation_times": [
+      18.31818181818182,
+      28.336363636363636,
+      38.35454545454546,
+      48.372727272727275,
+      58.39090909090909,
+      68.4090909090909,
+      78.42727272727272,
+      88.44545454545454,
+      98.46363636363635
+    ],
+    "time_dependent_auc": [
+      null,
+      0.8125,
+      0.8125,
+      0.9497548058957097,
+      1.0,
+      0.8091199782373132,
+      0.6681247098286544,
+      0.5381716345183533,
+      0.522814047014746
+    ],
+    "brier_scores": [
+      0.035279105006558203,
+      0.05225345049153318,
+      0.1217057312486789,
+      0.04765219589286037,
+      0.017205060644985982,
+      0.12467116347526615,
+      0.1846835316087824,
+      0.20871117393590338,
+      0.12271237027436739
+    ],
+    "metric_warnings": [],
+    "training_time_seconds": 9.19,
+    "evaluation_split": "test",
+    "paths": {
+      "metrics_csv": "main/metrics/epoch_metrics.csv",
+      "predictions": "main/results/predictions.npz",
+      "checkpoint": "main/checkpoints/best_model.pth"
+    }
+  },
+  "ablation_without_gene": {
+    "experiment_type": "modality_ablation",
+    "patch_encoders": [
+      "uni_v2"
+    ],
+    "removed_patch_encoder": null,
+    "patch_fusion": null,
+    "mil_methods": [
+      "MEAN_MIL"
+    ],
+    "removed_mil": null,
+    "mil_fusion": null,
+    "removed_modality": "gene",
+    "gene_encoder": null,
+    "multimodal_fusion": null,
+    "best_epoch": 2,
+    "eval_c_index": 0.5444444444444444,
+    "eval_mean_auc": null,
+    "eval_mean_brier_score": 0.28966226158733516,
+    "eval_integrated_brier_score": 0.30866390423323586,
+    "evaluation_times": [
+      18.31818181818182,
+      28.336363636363636,
+      38.35454545454546,
+      48.372727272727275,
+      58.39090909090909,
+      68.4090909090909,
+      78.42727272727272,
+      88.44545454545454,
+      98.46363636363635
+    ],
+    "time_dependent_auc": [
+      null,
+      0.75,
+      0.75,
+      0.6311727256435481,
+      0.6300606851605383,
+      0.4466151654953928,
+      0.6114066066969089,
+      0.5691894401851575,
+      0.5543967848770214
+    ],
+    "brier_scores": [
+      0.14768918922782123,
+      0.16596350927763756,
+      0.4092402308848563,
+      0.3601618461059253,
+      0.3540308148804553,
+      0.41979815876907195,
+      0.35785283026157194,
+      0.2646147232662383,
+      0.12760905161243863
+    ],
+    "metric_warnings": [],
+    "training_time_seconds": 0.95,
+    "evaluation_split": "test",
+    "paths": {
+      "metrics_csv": "ablation_without_gene/metrics/epoch_metrics.csv",
+      "predictions": "ablation_without_gene/results/predictions.npz",
+      "checkpoint": "ablation_without_gene/checkpoints/best_model.pth"
+    }
+  },
+  "ablation_without_wsi": {
+    "experiment_type": "modality_ablation",
+    "patch_encoders": [],
+    "removed_patch_encoder": null,
+    "patch_fusion": null,
+    "mil_methods": [],
+    "removed_mil": null,
+    "mil_fusion": null,
+    "removed_modality": "wsi",
+    "gene_encoder": "mlp",
+    "multimodal_fusion": null,
+    "best_epoch": 1,
+    "eval_c_index": 0.6777777777777778,
+    "eval_mean_auc": null,
+    "eval_mean_brier_score": 0.20750570014433395,
+    "eval_integrated_brier_score": 0.21994196270740762,
+    "evaluation_times": [
+      18.31818181818182,
+      28.336363636363636,
+      38.35454545454546,
+      48.372727272727275,
+      58.39090909090909,
+      68.4090909090909,
+      78.42727272727272,
+      88.44545454545454,
+      98.46363636363635
+    ],
+    "time_dependent_auc": [
+      null,
+      0.8125,
+      0.8125,
+      0.9230769230769231,
+      1.0,
+      0.8091199782373132,
+      0.7144646919185803,
+      0.5423085379922787,
+      0.6439836171789615
+    ],
+    "brier_scores": [
+      0.09050067484800042,
+      0.10413677497255627,
+      0.29217898048712587,
+      0.2166099247204382,
+      0.19407833446981254,
+      0.32838413925026966,
+      0.2925290654933679,
+      0.22360288262594583,
+      0.12553052443148854
+    ],
+    "metric_warnings": [],
+    "training_time_seconds": 0.67,
+    "evaluation_split": "test",
+    "paths": {
+      "metrics_csv": "ablation_without_wsi/metrics/epoch_metrics.csv",
+      "predictions": "ablation_without_wsi/results/predictions.npz",
+      "checkpoint": "ablation_without_wsi/checkpoints/best_model.pth"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+experiment,experiment_type,evaluation_split,eval_c_index,eval_mean_auc,eval_mean_brier_score,eval_integrated_brier_score,best_epoch,training_time_seconds
+main,main,test,0.6444444444444445,nan,0.10165264250877067,0.10448475561730916,2,9.19
+ablation_without_gene,modality_ablation,test,0.5444444444444444,nan,0.28966226158733516,0.30866390423323586,2,0.95
+ablation_without_wsi,modality_ablation,test,0.6777777777777778,nan,0.20750570014433395,0.21994196270740762,1,0.67

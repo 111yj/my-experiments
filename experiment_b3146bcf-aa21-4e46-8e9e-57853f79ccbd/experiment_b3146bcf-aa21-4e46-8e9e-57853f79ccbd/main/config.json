@@ -1,0 +1,77 @@
+{
+  "task_type": "pathology",
+  "exp_name": "Training_Task_-_2026_6_4_14_38_52",
+  "training": {
+    "batch_size": 1,
+    "num_workers": 0,
+    "epochs": 2,
+    "seed": 42,
+    "device": "cuda",
+    "pin_memory": false,
+    "use_amp": false
+  },
+  "optimization": {
+    "optimizer": "adamw",
+    "lr": 0.0001,
+    "weight_decay": 0.0005,
+    "scheduler": "none",
+    "warmup_epochs": 0
+  },
+  "data": {
+    "task": "survival",
+    "dataset": "pathology_toy_multimodal",
+    "n_bins": 4,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "augmentation": "medium",
+    "image_size": 256
+  },
+  "model": {
+    "modalities": {
+      "wsi": {
+        "enabled": true,
+        "patch_encoders": [
+          "uni_v2"
+        ],
+        "patch_fusion": null,
+        "mil_methods": [
+          "MEAN_MIL"
+        ],
+        "mil_fusion": null,
+        "case_slide_fusion": "attention"
+      },
+      "gene": {
+        "enabled": true,
+        "encoder": "mlp"
+      }
+    },
+    "survival_head": {
+      "hidden_dim": 256,
+      "dropout": 0.25
+    },
+    "multimodal_fusion": "gated",
+    "mil_hidden_dim": 512
+  },
+  "benchmark": {
+    "mil_methods": []
+  },
+  "ablation": {
+    "mil_leave_one_out": true,
+    "patch_encoder_leave_one_out": true,
+    "modality_leave_one_out": true
+  },
+  "visualization": {
+    "downstream_analysis": {
+      "enabled": true
+    }
+  },
+  "loss": {}
+}

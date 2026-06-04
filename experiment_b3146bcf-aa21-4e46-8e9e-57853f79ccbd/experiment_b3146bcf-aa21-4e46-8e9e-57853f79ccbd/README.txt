@@ -1,0 +1,6 @@
+1. main目录为主模型目录，主模型由骨干模型和融合策略组成，其中metrics子目录保存训练、验证、测试阶段各项指标随epoch变化情况，plots目录存放主模型的各项实验结果图，config.json文件记录模型的训练配置；
+2. 目录名以benchmark开始的目录是各个基准模型的实验结果数据，其内部结构与main目录一致；
+3. 目录名以ablation开始的目录是各个消融模型的实验结果数据，其内部结构与main目录一致，若无主模型，则无此目录；
+4. 在以上目录中，对于性能最佳的模型，其checkpoints子目录下的best_model.pth文件即为性能最佳的模型文件；
+5. plots/composite目录下的ablation、benchmark子目录分别存放主模型（若有）与基准模型、消融模型的实验结果对比拼图，其下pdf、png、svg子目录分别存放三种格式的实验结果拼图；除此之外，同样位于plots/composite目录下的composite_data.json文件记录可量化指标的元数据（包括性能指标及混淆矩阵）；
+6. results目录下results.csv文件以表格的方式记录主实验、对比实验与消融实验的各项性能指标，benchmark_comparison.json与ablation_metrics.json分别记录对比实验与消融实验的性能指标。
